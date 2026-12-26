@@ -4,7 +4,7 @@ import Hero from "@/components/portfolio/Hero";
 import About from "@/components/portfolio/About";
 import Projects from "@/components/portfolio/Projects";
 import Footer from "@/components/portfolio/Footer";
-import SkillsGlobe from "@/components/portfolio/SkillsGlobe";
+import ExperienceArchitecture from "@/components/portfolio/ExperienceArchitecture";
 
 export default function Home() {
   return (
@@ -24,8 +24,8 @@ export default function Home() {
       {/* Projects Section */}
       <Projects />
 
-      {/* Skills Section */}
-      <SkillsGlobe />
+      {/* Experience & Architecture Section */}
+      <ExperienceArchitecture />
 
       {/* Footer */}
       <Footer />

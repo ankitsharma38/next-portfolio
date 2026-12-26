@@ -1,68 +1,104 @@
 "use client";
 
-import { Github, Linkedin, Mail, Twitter, Heart } from "lucide-react";
+const navLinks = [
+  { name: "About", href: "#about" },
+  { name: "Projects", href: "#projects" },
+  { name: "Experience", href: "#experience" },
+];
 
 const socialLinks = [
-  { name: "GitHub", icon: Github, href: "#" },
-  { name: "LinkedIn", icon: Linkedin, href: "#" },
-  { name: "Twitter", icon: Twitter, href: "#" },
-  { name: "Email", icon: Mail, href: "email.dev" },
+  { name: "GitHub", href: "https://github.com/ankitsharma38", external: true },
+  {
+    name: "LinkedIn",
+    href: "https://www.linkedin.com/in/ankit-sharma-08b37a26a/",
+    external: true,
+  },
+  {
+    name: "Email",
+    href: "mailto:ankitsharma7805@gmail.com",
+    external: false,
+  },
 ];
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <section id="other" className="pb-16 pt-16 px-4">
-      <div className="max-w-5xl mx-auto">
-        {/* Divider */}
-        <div className="h-px bg-gradient-to-r from-transparent via-accent/30 to-transparent mb-12" />
+    <footer
+      id="other"
+      className="relative pt-14 pb-2 sm:pb-3 px-4 sm:px-6 overflow-hidden"
+    >
+      <div className="max-w-6xl mx-auto">
+        {/* Top Divider */}
+        <div
+          className="h-px w-full mb-8"
+          style={{ backgroundColor: "var(--border)" }}
+        />
 
-        {/* Contact Section */}
-        <div className="text-center mb-12">
-          <h2 className="text-2xl sm:text-3xl font-bold mb-4">
-            <span className="text-gradient-shimmer">Let's Connect</span>
-          </h2>
-          <p className="max-w-md mx-auto mb-6" style={{ color: 'var(--muted)' }}>
-            I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision.
-          </p>
+        {/* Social Links & Meta Bar (above the watermark) */}
+        <div
+          className="flex flex-col md:flex-row items-center justify-between gap-5 text-xs mb-10 md:mb-14"
+          style={{ color: "var(--muted)" }}
+        >
+          <span>© {currentYear} Ankit Sharma</span>
 
-          {/* Contact Button */}
-          <a
-            href="mailto:hello.dev"
-            className="btn-primary inline-flex items-center gap-2"
+          <nav
+            aria-label="Footer navigation and social links"
+            className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2"
           >
-            <Mail className="w-4 h-4" />
-            Say Hello
-          </a>
+            {navLinks.map((link) => (
+              <a
+                key={link.name}
+                href={link.href}
+                className="transition-colors duration-200 hover:text-[var(--foreground)]"
+              >
+                {link.name}
+              </a>
+            ))}
+
+            <span
+              className="h-3 w-px hidden sm:inline-block"
+              style={{ backgroundColor: "var(--border)" }}
+              aria-hidden="true"
+            />
+
+            {socialLinks.map((link) => (
+              <a
+                key={link.name}
+                href={link.href}
+                target={link.external ? "_blank" : undefined}
+                rel={link.external ? "noopener noreferrer" : undefined}
+                className="transition-colors duration-200 hover:text-[var(--foreground)]"
+              >
+                {link.name}
+              </a>
+            ))}
+          </nav>
+
+          <span>Software Development Engineer • Rajkot, Gujarat</span>
         </div>
 
-        {/* Social Links */}
-        <div className="flex justify-center gap-4 mb-12">
-          {socialLinks.map((link) => (
-            <a
-              key={link.name}
-              href={link.href}
-              className="w-12 h-12 rounded-full glass-strong flex items-center justify-center transition-all duration-300 hover:scale-110 group border-accent/10"
-              style={{ boxShadow: "var(--shadow-elevation-low)", borderColor: 'var(--card-border)' }}
-              aria-label={link.name}
-            >
-              <link.icon className="w-5 h-5 transition-colors group-hover:text-accent" style={{ color: 'var(--muted)' }} />
-            </a>
-          ))}
-        </div>
-
-        {/* Footer Bottom */}
-        <div className="text-center">
-          <div className="flex items-center justify-center gap-2 text-sm" style={{ color: 'var(--muted)' }}>
-            <span>© {currentYear} Ankit Sharma</span>
-            <span className="text-accent">•</span>
-            <span className="flex items-center gap-1">
-              Made with <Heart className="w-4 h-4 text-red-500 fill-red-500" /> in India
-            </span>
-          </div>
+        {/* Giant Bottom-Faded Wordmark sitting near the bottom edge */}
+        <div
+          className="w-full text-center select-none pointer-events-none overflow-hidden"
+          aria-hidden="true"
+        >
+          <p
+            className="font-black uppercase tracking-[-0.04em] leading-[0.82] whitespace-nowrap"
+            style={{
+              fontSize: "clamp(2.8rem, 11.4vw, 9.4rem)",
+              color: "var(--foreground)",
+              opacity: 0.1,
+              maskImage:
+                "linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.45) 55%, transparent 100%)",
+              WebkitMaskImage:
+                "linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.45) 55%, transparent 100%)",
+            }}
+          >
+            ANKIT SHARMA
+          </p>
         </div>
       </div>
-    </section>
+    </footer>
   );
 }

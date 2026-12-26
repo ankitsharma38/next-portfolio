@@ -1,75 +1,199 @@
 "use client";
 
-import { ChevronDown } from "lucide-react";
+import { useRef, useState } from "react";
+import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
+
+const NAME_CHARS = "Ankit Sharma".split("");
+
+const careerHighlights = [
+  { role: "Software Engineer", org: "Woyce Technologies", meta: "APIs · RAG · LangGraph" },
+  { role: "Software Engineer Intern", org: "StartingPoint UG, Germany", meta: "Docker · K8s · CI/CD" },
+  { role: "AI Intern", org: "Indian Army – DGTA", meta: "Python · OpenCV" },
+];
 
 export default function Hero() {
-  const scrollToAbout = () => {
-    const aboutSection = document.querySelector("#about");
-    if (aboutSection) {
-      aboutSection.scrollIntoView({ behavior: "smooth" });
+  const headlineRef = useRef<HTMLHeadingElement>(null);
+  const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
+
+  const scrollToSection = (id: string) => {
+    const el = document.getElementById(id);
+    if (el) {
+      const top = el.getBoundingClientRect().top + window.scrollY - 92;
+      window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
     }
+  };
+
+  const getCharStyle = (idx: number): React.CSSProperties => {
+    if (hoveredIdx === null) {
+      return {
+        fontVariationSettings: '"wght" 900',
+        transform: "translateY(0px)",
+        color: "var(--foreground)",
+      };
+    }
+    const dist = Math.abs(hoveredIdx - idx);
+    if (dist === 0) {
+      return {
+        fontVariationSettings: '"wght" 400',
+        transform: "translateY(-4px)",
+        color: "var(--accent)",
+      };
+    }
+    if (dist === 1) {
+      return {
+        fontVariationSettings: '"wght" 650',
+        transform: "translateY(-2px)",
+        color: "var(--foreground)",
+      };
+    }
+    if (dist === 2) {
+      return {
+        fontVariationSettings: '"wght" 800',
+        transform: "translateY(-0.5px)",
+        color: "var(--foreground)",
+      };
+    }
+    return {
+      fontVariationSettings: '"wght" 900',
+      transform: "translateY(0px)",
+      color: "var(--foreground)",
+    };
   };
 
   return (
     <section
       id="home"
-      className="relative min-h-screen flex items-center justify-center px-4"
-      style={{ scrollMarginTop: "120px", paddingTop: "6rem", paddingBottom: "8rem" }}
+      className="relative min-h-screen flex flex-col justify-center px-4 sm:px-6"
+      style={{ paddingTop: "6.5rem", paddingBottom: "3.5rem" }}
     >
-      {/* Top gradient fade */}
-      <div className="absolute inset-0 bg-gradient-to-b from-accent/5 via-transparent to-transparent pointer-events-none" />
+      <div className="relative z-10 w-full max-w-6xl mx-auto">
+        {/* Interactive Variable-Font Display Headline */}
+        <h1
+          ref={headlineRef}
+          aria-label="Ankit Sharma"
+          onMouseLeave={() => setHoveredIdx(null)}
+          className="font-black tracking-[-0.04em] leading-[0.94] mb-10 select-none"
+          style={{
+            fontSize: "clamp(3.307rem, 8.2vw, 6.471rem)",
+          }}
+        >
+          <span aria-hidden="true" className="inline-flex flex-wrap">
+            {NAME_CHARS.map((char, idx) =>
+              char === " " ? (
+                <span key={idx} className="inline-block w-[0.28em]" />
+              ) : (
+                <span
+                  key={idx}
+                  onMouseEnter={() => setHoveredIdx(idx)}
+                  className="inline-block transition-all duration-200 ease-out cursor-default"
+                  style={getCharStyle(idx)}
+                >
+                  {char}
+                </span>
+              )
+            )}
+          </span>
+        </h1>
 
-      <div className="relative z-10 w-full max-w-3xl mx-auto">
-        {/* Avatar and Title */}
-        <div className="text-center mb-4">
-          {/* Avatar Circle */}
-          <div className="flex justify-center mb-6">
-            <div className="relative flex items-center justify-center z-0">
-              {/* Glow effect */}
-              <div
-                className="absolute w-32 h-32 sm:w-44 sm:h-44 rounded-full bg-accent/10 blur-[35px] -z-10 animate-pulse-glow"
-              />
+        {/* Editorial 2-Column Split */}
+        <div
+          className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 pt-8 border-t"
+          style={{ borderColor: "var(--border)" }}
+        >
+          {/* Left: Value Proposition & Sharp Rectangular CTAs */}
+          <div className="lg:col-span-6 flex flex-col justify-between gap-7">
+            <p
+              className="font-normal leading-relaxed max-w-xl"
+              style={{
+                color: "var(--muted)",
+                fontSize: "1.25rem",
+              }}
+            >
+              Building scalable{" "}
+              <span style={{ color: "var(--foreground)" }} className="font-semibold">
+                Python &amp; FastAPI backends
+              </span>
+              , cloud-native infrastructure, and{" "}
+              <span style={{ color: "var(--foreground)" }} className="font-semibold">
+                production AI agents
+              </span>
+              .
+            </p>
+
+            <div className="flex flex-wrap items-center gap-3.5">
+              <button
+                type="button"
+                onClick={() => scrollToSection("projects")}
+                className="group inline-flex items-center gap-2.5 px-6 py-3 rounded-lg font-semibold transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
+                style={{
+                  backgroundColor: "var(--accent)",
+                  color: "var(--accent-foreground)",
+                  fontSize: "0.95rem",
+                }}
+              >
+                <span>View Projects</span>
+                <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
+              </button>
+
+              <a
+                href="https://github.com/ankitsharma38"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center gap-2 px-6 py-3 rounded-lg font-semibold border transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 hover:border-[var(--foreground)]"
+                style={{
+                  borderColor: "var(--border)",
+                  color: "var(--foreground)",
+                  fontSize: "0.95rem",
+                }}
+              >
+                <span>GitHub</span>
+                <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </a>
             </div>
           </div>
 
-          {/* Heading */}
-          <h1
-            className="text-4xl sm:text-5xl md:text-6xl font-bold mb-4 tracking-tight"
-            style={{ color: "var(--foreground)" }}
-          >
-            Hi, I'm{" "}
-            <span className="text-gradient-shimmer">Stranger</span>
-          </h1>
+          {/* Right: Clean Hairline Career Index (no cards, no pills) */}
+          <div className="lg:col-span-6 flex flex-col justify-between">
+            {careerHighlights.map((item, idx) => (
+              <div
+                key={item.org}
+                className={`flex items-baseline justify-between gap-4 py-3 ${
+                  idx !== 0 ? "border-t" : ""
+                }`}
+                style={{ borderColor: "var(--border)" }}
+              >
+                <div>
+                  <p
+                    className="text-sm font-semibold"
+                    style={{ color: "var(--foreground)" }}
+                  >
+                    {item.org}
+                  </p>
+                  <p className="text-xs" style={{ color: "var(--muted)" }}>
+                    {item.role}
+                  </p>
+                </div>
+                <span
+                  className="text-[11px] font-mono text-right shrink-0"
+                  style={{ color: "var(--muted)" }}
+                >
+                  {item.meta}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
 
-          {/* Tagline */}
-          <p
-            className="text-lg sm:text-xl text-center max-w-xl mx-auto"
+        {/* Minimal Scroll Cue */}
+        <div className="mt-14 flex items-center">
+          <button
+            type="button"
+            onClick={() => scrollToSection("about")}
+            className="group inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.18em] transition-colors duration-200 hover:text-[var(--foreground)] cursor-pointer"
             style={{ color: "var(--muted)" }}
           >
-            I help founders turn their ideas into reality
-          </p>
-        </div>
-
-        {/* Call to Action */}
-        <div className="mt-12 flex justify-center gap-6">
-          <button 
-            onClick={scrollToAbout}
-            className="px-8 py-3 rounded-full font-medium transition-all hover:scale-105 active:scale-95 cursor-pointer"
-            style={{ backgroundColor: 'var(--accent)', color: 'white', boxShadow: '0 0 20px rgba(124, 58, 237, 0.3)' }}
-          >
-            Explore My Work
-          </button>
-        </div>
-
-        {/* Scroll Indicator */}
-        <div className="flex justify-center mt-20">
-          <button
-            onClick={scrollToAbout}
-            className="flex flex-col items-center gap-1 transition-colors cursor-pointer animate-bounce-subtle"
-            style={{ color: "var(--muted)", opacity: 0.4 }}
-          >
-            <span className="text-xs">Scroll to explore</span>
-            <ChevronDown className="w-4 h-4" />
+            <span>Scroll to explore</span>
+            <ArrowDown className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-y-1" />
           </button>
         </div>
       </div>
